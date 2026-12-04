@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEXORA AI — Smart Finance</title>
+<style>
+:root{--bg:#090d16;--panel:#111827;--panel2:#151f30;--line:#253247;--muted:#91a0b7;--text:#edf3ff;--gold:#d8b56d;--green:#52d6a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#17243a 0,transparent 34%),var(--bg);color:var(--text);font:15px Inter,Segoe UI,Arial,sans-serif}
+.app{display:flex;min-height:100vh}.side{width:235px;background:#0c1320;border-right:1px solid var(--line);padding:26px 17px;flex-shrink:0}
+.brand{font-size:23px;font-weight:800;letter-spacing:2px;color:var(--gold)}.sub{font-size:10px;color:var(--muted);letter-spacing:3px;margin:5px 0 38px}
+.nav{display:grid;gap:8px}.nav button{background:none;border:0;color:#aab8cc;text-align:left;padding:13px;border-radius:10px;font-size:14px;cursor:pointer}.nav button.active,.nav button:hover{background:#1b2a40;color:white}
+.main{padding:30px;max-width:1300px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px}.top h1{font-size:28px;margin:7px 0}.pill{border:1px solid #2e435d;border-radius:30px;padding:9px 14px;color:#a9bad0;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#172337,#101827);border:1px solid var(--line);border-radius:15px;padding:20px}.label{color:var(--muted);font-size:12px}.value{font-size:26px;font-weight:700;margin:12px 0 7px}.trend{font-size:11px;color:var(--green)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}.panel h2{font-size:17px;margin:0 0 16px}.table{width:100%;border-collapse:collapse;color:#c8d3e3}.table th,.table td{text-align:left;padding:13px 9px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);font-weight:500}
+.chat{display:flex;flex-direction:column;gap:13px;min-height:330px}.messages{display:flex;flex-direction:column;gap:12px;max-height:420px;overflow:auto}.msg{padding:13px 15px;border-radius:12px;max-width:85%;line-height:1.5;white-space:pre-wrap}.bot{background:#1a2940;align-self:flex-start}.user{background:#6d572f;align-self:flex-end}.composer{display:flex;gap:10px}.composer input{flex:1;min-width:0;background:#0b1320;border:1px solid #31425b;border-radius:10px;padding:14px;color:white;font-size:14px}.composer button{background:var(--gold);border:0;border-radius:10px;padding:0 22px;font-weight:700;cursor:pointer}.hint{color:var(--muted);font-size:11px}.status{font-size:12px;color:var(--muted);margin-top:5px}
+@media(max-width:850px){.side{width:185px}.cards{grid-template-columns:repeat(2,1fr)}.main{padding:20px}}
+@media(max-width:600px){.app{display:block}.side{width:100%;padding:17px}.sub{margin:4px 0 14px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:10px}.main{padding:16px}.cards{grid-template-columns:1fr 1fr}.value{font-size:20px}.top h1{font-size:22px}}
+</style></head>
+<body><div class="app">
+<aside class="side"><div class="brand">GEXORA AI</div><div class="sub">SMART FINANCE PLATFORM</div>
+<nav class="nav"><button class="active" data-page="dashboard">◈ Dashboard</button><button data-page="transactions">▤ Transactions</button><button data-page="invoices">▧ Invoices</button><button data-page="matching">⇄ Invoice Matching</button><button data-page="reports">▥ Reports</button><button data-page="assistant">✧ AI Assistant</button></nav></aside>
+<main class="main"><div class="top"><div><div class="eyebrow">FINANCIAL INTELLIGENCE</div><h1 id="heading">Dashboard Overview</h1><div class="status">Your finance workspace at a glance</div></div><div class="pill">● Secure workspace</div></div>
+<section id="dashboard"><div class="cards">
+<div class="card"><div class="label">Total Revenue</div><div class="value">₹8,45,200</div><div class="trend">↗ 12.8% this month</div></div>
+<div class="card"><div class="label">Total Expenses</div><div class="value">₹3,12,450</div><div class="trend">↘ 4.2% this month</div></div>
+<div class="card"><div class="label">Pending Invoices</div><div class="value">24</div><div class="trend">8 due this week</div></div>
+<div class="card"><div class="label">Net Profit</div><div class="value">₹5,32,750</div><div class="trend">↗ Healthy performance</div></div></div>
+<div class="panel"><h2>Recent Transactions</h2><table class="table"><thead><tr><th>DESCRIPTION</th><th>DATE</th><th>TYPE</th><th>AMOUNT</th></tr></thead><tbody><tr><td>Office Supplies</td><td>03 Dec 2026</td><td>Expense</td><td>₹12,500</td></tr><tr><td>Client Payment</td><td>02 Dec 2026</td><td>Income</td><td>₹85,000</td></tr><tr><td>Software Subscription</td><td>01 Dec 2026</td><td>Expense</td><td>₹4,999</td></tr></tbody></table></div></section>
+<section id="assistant" hidden><div class="panel"><h2>✧ GEXORA AI Assistant</h2><div class="hint">Ask questions about accounting, invoices, budgeting, or finance.</div><div class="chat"><div class="messages" id="messages"><div class="msg bot">வணக்கம்! நான் GEXORA AI. கணக்கியல் அல்லது நிதி தொடர்பான கேள்விகளைக் கேளுங்கள்.</div></div><div class="composer"><input id="prompt" placeholder="உங்கள் கேள்வியை இங்கே எழுதுங்கள்..." maxlength="4000"><button id="send">Send</button></div><div class="hint">Your API key stays on the server and is never sent to the browser.</div></div></div></section>
+<section id="placeholder" hidden><div class="panel"><h2 id="placeholderTitle">Coming soon</h2><p class="hint">இந்த பகுதி அடுத்த கட்டத்தில் சேர்க்கப்படும்.</p></div></section>
+</main></div>
+<script>
+const navButtons=[...document.querySelectorAll('.nav button')], heading=document.getElementById('heading');
+function showPage(page){document.getElementById('dashboard').hidden=page!=='dashboard';document.getElementById('assistant').hidden=page!=='assistant';document.getElementById('placeholder').hidden=['dashboard','assistant'].includes(page);navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:'Dashboard Overview',transactions:'Transactions',invoices:'Invoices',matching:'Invoice Matching',reports:'Financial Reports',assistant:'AI Assistant'};heading.textContent=names[page]||'Dashboard';document.getElementById('placeholderTitle').textContent=names[page]||'Coming soon'}
+navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const input=document.getElementById('prompt'),send=document.getElementById('send'),messages=document.getElementById('messages');
+function addMessage(text,kind){const d=document.createElement('div');d.className='msg '+kind;d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
+async function ask(){const question=input.value.trim();if(!question)return;addMessage(question,'user');input.value='';send.disabled=true;send.textContent='...';const waiting=document.createElement('div');waiting.className='msg bot';waiting.textContent='GEXORA AI பதில் தயாரிக்கிறது...';messages.appendChild(waiting);
+try{const r=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:question})});const data=await r.json();waiting.remove();if(!r.ok)throw new Error(data.error||'Request failed');addMessage(data.reply||'பதில் கிடைக்கவில்லை.','bot')}catch(e){waiting.remove();addMessage('மன்னிக்கவும்: '+e.message,'bot')}finally{send.disabled=false;send.textContent='Send';input.focus()}}
+send.addEventListener('click',ask);input.addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+</script></body></html>
