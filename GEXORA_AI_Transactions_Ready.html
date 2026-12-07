@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEXORA AI – Smart Finance Platform</title>
+<style>
+:root{--bg:#090d16;--panel:#111827;--panel2:#151f30;--line:#253247;--muted:#91a0b7;--text:#edf3ff;--gold:#d8b56d;--green:#52d6a1;--red:#ff7b85}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#17243a 0,transparent 34%),var(--bg);color:var(--text);font:15px Inter,Segoe UI,Arial,sans-serif}
+.app{display:flex;min-height:100vh}.side{width:230px;background:#0c1320;border-right:1px solid var(--line);padding:24px 16px;flex-shrink:0}.brand{font-size:23px;font-weight:800;letter-spacing:2px;color:var(--gold)}.sub{font-size:10px;color:var(--muted);letter-spacing:3px;margin:7px 0 38px}.nav{display:grid;gap:8px}.nav button{background:none;border:0;color:#aab8cc;text-align:left;padding:13px;border-radius:10px;font-size:14px;cursor:pointer}.nav button.active,.nav button:hover{background:#1d2c42;color:white}.main{padding:30px;max-width:1400px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px}.status{border:1px solid var(--line);border-radius:30px;padding:10px 14px;color:#b8c8df;font-size:12px}.pagehead{font-size:28px;margin:8px 0}.muted{color:var(--muted);font-size:13px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}input,select,textarea{background:#0b1220;border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text);font:inherit;min-width:0}input:focus,select:focus{outline:1px solid var(--gold)}button.primary{background:var(--gold);color:#111827;border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer}button.secondary{background:#1b2940;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 14px;cursor:pointer}button.danger{background:#3a1e2a;color:#ffdce0;border:1px solid #6d3443;border-radius:8px;padding:7px 10px;cursor:pointer}.formgrid{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:12px}.field{display:grid;gap:6px}.field label{font-size:12px;color:#aebbd0}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:#9eacc2;font-weight:600}.amount.income{color:var(--green)}.amount.expense{color:var(--red)}.empty{text-align:center;padding:32px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:18px}.stat strong{display:block;font-size:24px;margin-top:9px}.hidden{display:none}.note{background:#17243a;border:1px solid var(--line);border-radius:10px;padding:14px;color:#bdcbe0;font-size:13px;line-height:1.6}
+@media(max-width:800px){.app{display:block}.side{width:100%;padding:16px;border-right:0;border-bottom:1px solid var(--line)}.sub{margin:5px 0 14px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.main{padding:18px}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:1fr}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand">GEXORA AI</div><div class="sub">SMART FINANCE PLATFORM</div>
+  <nav class="nav">
+    <button data-page="dashboard">◇ Dashboard</button>
+    <button data-page="transactions" class="active">▤ Transactions</button>
+    <button data-page="invoices">▧ Invoices</button>
+    <button data-page="matching">⇄ Invoice Matching</button>
+    <button data-page="reports">▥ Reports</button>
+    <button data-page="assistant">✧ AI Assistant</button>
+  </nav>
+</aside>
+<main class="main">
+  <div class="top"><div><div class="eyebrow">FINANCIAL INTELLIGENCE</div><h1 class="pagehead" id="heading">Transactions</h1><div class="muted" id="subtitle">Record and manage your income and expenses</div></div><div class="status">● Local workspace</div></div>
+  <section id="transactions" class="page">
+    <div class="stats">
+      <div class="stat"><span class="muted">Total Income</span><strong id="incomeTotal">₹0.00</strong></div>
+      <div class="stat"><span class="muted">Total Expenses</span><strong id="expenseTotal">₹0.00</strong></div>
+      <div class="stat"><span class="muted">Balance</span><strong id="balanceTotal">₹0.00</strong></div>
+    </div>
+    <div class="panel">
+      <h3>Add Transaction</h3>
+      <form id="txForm">
+        <div class="formgrid">
+          <div class="field"><label for="txType">Type</label><select id="txType"><option value="income">Income / வரவு</option><option value="expense">Expense / செலவு</option></select></div>
+          <div class="field"><label for="txDate">Date</label><input id="txDate" type="date" required></div>
+          <div class="field"><label for="txCategory">Category</label><select id="txCategory"><option>Sales</option><option>Service Income</option><option>Salary</option><option>Rent</option><option>Travel</option><option>Utilities</option><option>Office Supplies</option><option>Other</option></select></div>
+          <div class="field"><label for="txAmount">Amount (₹)</label><input id="txAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+          <div class="field" style="grid-column:span 2"><label for="txDescription">Description</label><input id="txDescription" maxlength="120" placeholder="Enter transaction details" required></div>
+          <div class="field"><label for="txReference">Reference (optional)</label><input id="txReference" maxlength="50" placeholder="Receipt / reference no."></div>
+          <div class="field" style="align-content:end"><button class="primary" type="submit">+ Save Transaction</button></div>
+        </div>
+      </form>
+    </div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h3 style="margin:0">Transaction History</h3><div class="muted">Saved on this device/browser</div></div><button class="secondary" id="exportCsv">Download CSV</button></div>
+      <div class="toolbar"><input id="searchTx" placeholder="Search description or category"><select id="filterTx"><option value="all">All transactions</option><option value="income">Income only</option><option value="expense">Expenses only</option></select></div>
+      <div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Category</th><th>Amount</th><th>Action</th></tr></thead><tbody id="txRows"></tbody></table></div>
+      <div id="emptyTx" class="empty">No transactions yet. Add your first income or expense above.</div>
+    </div>
+  </section>
+  <section id="dashboard" class="page hidden"><div class="panel"><h3>Dashboard</h3><p class="muted">Your finance summary is calculated from the transactions saved in this browser.</p><div class="stats"><div class="stat">Income<strong id="dashIncome">₹0.00</strong></div><div class="stat">Expenses<strong id="dashExpense">₹0.00</strong></div><div class="stat">Balance<strong id="dashBalance">₹0.00</strong></div></div></div></section>
+  <section id="invoices" class="page hidden"><div class="panel"><h3>Invoices</h3><p class="muted">Invoice creation and PDF export will be added in the next step.</p></div></section>
+  <section id="matching" class="page hidden"><div class="panel"><h3>Invoice Matching</h3><p class="muted">Invoice-to-payment matching will be added after invoices and transactions are ready.</p></div></section>
+  <section id="reports" class="page hidden"><div class="panel"><h3>Financial Reports</h3><p class="muted">Your income and expense totals are available in Dashboard. Detailed reports will be added next.</p></div></section>
+  <section id="assistant" class="page hidden"><div class="panel"><h3>AI Assistant</h3><p class="muted">AI Assistant is not connected in this free version. No paid API is used by this page.</p></div></section>
+  <p class="muted" style="margin-top:22px">Prototype note: transaction records are stored only in this browser using local storage. This is not yet a secure multi-customer accounting database.</p>
+</main>
+</div>
+<script>
+const KEY='gexora_transactions_v1';
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}};
+let txs=load();
+const $=id=>document.getElementById(id);
+$('txDate').value=new Date().toISOString().slice(0,10);
+function save(){localStorage.setItem(KEY,JSON.stringify(txs));render()}
+function render(){
+ const income=txs.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0);
+ const expense=txs.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);
+ $('incomeTotal').textContent=$('dashIncome').textContent=money(income);
+ $('expenseTotal').textContent=$('dashExpense').textContent=money(expense);
+ $('balanceTotal').textContent=$('dashBalance').textContent=money(income-expense);
+ const q=$('searchTx').value.toLowerCase(), f=$('filterTx').value;
+ const rows=txs.filter(x=>(f==='all'||x.type===f)&&[x.description,x.category,x.reference].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));
+ $('txRows').innerHTML=rows.map(x=>`<tr><td>${x.date}</td><td>${x.type==='income'?'Income':'Expense'}</td><td>${escapeHtml(x.description)}${x.reference?'<div class="muted">Ref: '+escapeHtml(x.reference)+'</div>':''}</td><td>${escapeHtml(x.category)}</td><td class="amount ${x.type}">${x.type==='income'?'+':'−'}${money(x.amount)}</td><td><button class="danger" data-delete="${x.id}">Delete</button></td></tr>`).join('');
+ $('emptyTx').style.display=rows.length?'none':'block';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('txForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('txAmount').value);if(!(amount>0)){alert('Enter an amount greater than zero.');return}txs.push({id:Date.now().toString(),type:$('txType').value,date:$('txDate').value,category:$('txCategory').value,amount,description:$('txDescription').value.trim(),reference:$('txReference').value.trim()});save();$('txForm').reset();$('txDate').value=new Date().toISOString().slice(0,10)});
+$('txRows').addEventListener('click',e=>{const id=e.target.dataset.delete;if(id&&confirm('Delete this transaction?')){txs=txs.filter(x=>x.id!==id);save()}});
+$('searchTx').addEventListener('input',render);$('filterTx').addEventListener('change',render);
+$('exportCsv').addEventListener('click',()=>{if(!txs.length){alert('No transactions to export.');return}const lines=[['Date','Type','Description','Category','Amount','Reference'],...txs.map(x=>[x.date,x.type,x.description,x.category,x.amount,x.reference])];const csv=lines.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='gexora-transactions.csv';a.click();URL.revokeObjectURL(a.href)});
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(b.dataset.page).classList.remove('hidden');const names={dashboard:'Dashboard',transactions:'Transactions',invoices:'Invoices',matching:'Invoice Matching',reports:'Reports',assistant:'AI Assistant'};$('heading').textContent=names[b.dataset.page];$('subtitle').textContent=b.dataset.page==='transactions'?'Record and manage your income and expenses':'GEXORA AI smart finance workspace'}));
+render();
+</script>
+</body>
+</html>
