@@ -1,57 +1,383 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GEXORA AI — Smart Finance</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GEXORA AI | Unified Finance Platform</title>
 <style>
-:root{--bg:#090d16;--panel:#111827;--line:#253247;--muted:#91a0b7;--text:#edf3ff;--gold:#d8b56d;--green:#52d6a1}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#17243a 0,transparent 34%),var(--bg);color:var(--text);font:15px Inter,Segoe UI,Arial,sans-serif}
-.app{display:flex;min-height:100vh}.side{width:235px;background:#0c1320;border-right:1px solid var(--line);padding:26px 17px;flex-shrink:0}
-.brand{font-size:23px;font-weight:800;letter-spacing:2px;color:var(--gold)}.sub{font-size:10px;color:var(--muted);letter-spacing:3px;margin:5px 0 38px}
-.nav{display:grid;gap:8px}.nav button{background:none;border:0;color:#aab8cc;text-align:left;padding:13px;border-radius:10px;font-size:14px;cursor:pointer}.nav button.active,.nav button:hover{background:#1b2a40;color:white}
-.main{padding:30px;max-width:1300px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px}.top h1{font-size:28px;margin:7px 0}.pill{border:1px solid #2e435d;border-radius:30px;padding:9px 14px;color:#a9bad0;font-size:12px}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#172337,#101827);border:1px solid var(--line);border-radius:15px;padding:20px}.label{color:var(--muted);font-size:12px}.value{font-size:26px;font-weight:700;margin:12px 0 7px}.trend{font-size:11px;color:var(--green)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}.panel h2{font-size:17px;margin:0 0 16px}.table{width:100%;border-collapse:collapse;color:#c8d3e3}.table th,.table td{text-align:left;padding:13px 9px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);font-weight:500}
-.chat{display:flex;flex-direction:column;gap:13px;min-height:330px}.messages{display:flex;flex-direction:column;gap:12px;max-height:420px;overflow:auto}.msg{padding:13px 15px;border-radius:12px;max-width:85%;line-height:1.5;white-space:pre-wrap}.bot{background:#1a2940;align-self:flex-start}.user{background:#6d572f;align-self:flex-end}.composer{display:flex;gap:10px}.composer input{flex:1;min-width:0;background:#0b1320;border:1px solid #31425b;border-radius:10px;padding:14px;color:white;font-size:14px}.composer button{background:var(--gold);border:0;border-radius:10px;padding:0 22px;font-weight:700;cursor:pointer}.hint{color:var(--muted);font-size:11px}.status{font-size:12px;color:var(--muted);margin-top:5px}
-.feature-frame{width:100%;height:78vh;min-height:650px;border:1px solid var(--line);border-radius:14px;background:#fff}
-@media(max-width:850px){.side{width:185px}.cards{grid-template-columns:repeat(2,1fr)}.main{padding:20px}}
-@media(max-width:600px){.app{display:block}.side{width:100%;padding:17px}.sub{margin:4px 0 14px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:10px}.main{padding:16px}.cards{grid-template-columns:1fr 1fr}.value{font-size:20px}.top h1{font-size:22px}.feature-frame{height:75vh;min-height:600px}}
-</style></head>
-<body><div class="app">
-<aside class="side"><div class="brand">GEXORA AI</div><div class="sub">SMART FINANCE PLATFORM</div>
-<nav class="nav"><button class="active" data-page="dashboard">◈ Dashboard</button><button data-page="transactions">▤ Transactions</button><button data-page="invoices">▧ Invoices</button><button data-page="matching">⇄ Invoice Matching</button><button data-page="reports">▥ Reports</button><button data-page="assistant">✧ AI Assistant</button></nav></aside>
-<main class="main"><div class="top"><div><div class="eyebrow">FINANCIAL INTELLIGENCE</div><h1 id="heading">Dashboard Overview</h1><div class="status">Your finance workspace at a glance</div></div><div class="pill">● Secure workspace</div></div>
-<section id="dashboard"><div class="cards">
-<div class="card"><div class="label">Total Revenue</div><div class="value">₹8,45,200</div><div class="trend">↗ 12.8% this month</div></div>
-<div class="card"><div class="label">Total Expenses</div><div class="value">₹3,12,450</div><div class="trend">↘ 4.2% this month</div></div>
-<div class="card"><div class="label">Pending Invoices</div><div class="value">24</div><div class="trend">8 due this week</div></div>
-<div class="card"><div class="label">Net Profit</div><div class="value">₹5,32,750</div><div class="trend">↗ Healthy performance</div></div></div>
-<div class="panel"><h2>Recent Transactions</h2><table class="table"><thead><tr><th>DESCRIPTION</th><th>DATE</th><th>TYPE</th><th>AMOUNT</th></tr></thead><tbody><tr><td>Office Supplies</td><td>03 Dec 2026</td><td>Expense</td><td>₹12,500</td></tr><tr><td>Client Payment</td><td>02 Dec 2026</td><td>Income</td><td>₹85,000</td></tr><tr><td>Software Subscription</td><td>01 Dec 2026</td><td>Expense</td><td>₹4,999</td></tr></tbody></table></div></section>
-<section id="assistant" hidden><div class="panel"><h2>✧ GEXORA AI Assistant</h2><div class="hint">Ask questions about accounting, invoices, budgeting, or finance.</div><div class="chat"><div class="messages" id="messages"><div class="msg bot">வணக்கம்! நான் GEXORA AI. கணக்கியல் அல்லது நிதி தொடர்பான கேள்விகளைக் கேளுங்கள்.</div></div><div class="composer"><input id="prompt" placeholder="உங்கள் கேள்வியை இங்கே எழுதுங்கள்..." maxlength="4000"><button id="send">Send</button></div><div class="hint">Your API key stays on the server and is never sent to the browser.</div></div></div></section>
-<section id="feature" hidden><iframe id="featureFrame" class="feature-frame" title="GEXORA AI feature"></iframe></section>
-</main></div>
+:root{--bg:#071225;--panel:#101d33;--panel2:#15243d;--line:#2a3c59;--gold:#e4bd62;--muted:#a7b5ca;--text:#f4f6fb;--green:#29d59a;--red:#f06b83;--blue:#3997f4;--purple:#a66bfa}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#17386b 0,transparent 30%),linear-gradient(120deg,#061020,#0a1730 60%,#071225);color:var(--text);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.side{background:#050e1c;border-right:1px solid #263956;padding:16px 13px;position:sticky;top:0;height:100vh;overflow:auto}.brand{font-size:21px;font-weight:900;letter-spacing:1px;color:var(--gold);padding:8px;border-bottom:1px solid var(--line)}.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}.nav{padding-top:12px}.nav button{width:100%;display:block;text-align:left;border:0;background:none;color:#c7d1e0;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13px}.nav button:hover,.nav button.active{background:linear-gradient(90deg,#d9ae49,#9b742a);color:#101a2a;font-weight:700}.navlabel{font-size:10px;color:var(--gold);letter-spacing:1.4px;margin:16px 8px 5px;border-bottom:1px solid #9a793c;padding-bottom:4px}.main{min-width:0}.top{height:65px;border-bottom:1px solid #263956;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#08152ae8}.top strong{letter-spacing:1.3px}.top small{display:block;color:var(--muted);letter-spacing:0}.top select,.field input,.field select,.field textarea,.chatinput{background:#091727;border:1px solid #354b66;border-radius:8px;color:var(--text);padding:9px}.content{padding:22px;max-width:1600px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.welcome h1{font-size:25px;margin:0 0 4px}.muted,label{color:var(--muted)}.view{display:none!important}.view.active{display:block!important}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}.card{background:linear-gradient(145deg,#14233b,#0d1a30);border:1px solid #314764;border-radius:14px;padding:15px;min-width:0;box-shadow:0 8px 24px #0003}.metric label{font-size:12px}.metric strong{display:block;font-size:21px;margin:7px 0}.trend{font-size:11px;color:var(--green)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.section{margin-top:13px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.head h2,.card h2{font-size:16px;margin:0}.btn{border:1px solid #536783;background:#172944;color:white;border-radius:9px;padding:9px 13px;cursor:pointer}.btn.gold{background:linear-gradient(135deg,#f1d47c,#c7962f);border:0;color:#172033;font-weight:800}.btn.red{color:#ffacb7}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px}.field input,.field select,.field textarea{width:100%;font:inherit}.field textarea{min-height:70px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #293c56}th{color:var(--muted)}.empty{padding:24px;text-align:center;color:var(--muted)}.notice{padding:11px;background:#172a40;border:1px solid #344b68;border-radius:9px;color:#bdcadd;font-size:12px;margin:12px 0}.pill{border:1px solid #52627b;border-radius:20px;padding:6px 10px;color:var(--gold);font-size:11px}.chatlog{max-height:330px;overflow:auto;margin:12px 0}.chatmsg{padding:10px;margin:8px 0;border-radius:9px;background:#1a2b46}.chart{height:165px;display:flex;align-items:stretch;justify-content:space-around;gap:10px;padding:10px 8px 2px;border-bottom:1px solid #41516a}.chart-group{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px}.chart-bars{height:125px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px}.bar{width:min(34%,22px);background:linear-gradient(#4b9ef2,#1d579b);border-radius:5px 5px 0 0;min-height:0}.bar.exp{background:linear-gradient(#f0789b,#983e60)}.chart-label{font-size:10px;color:var(--muted);white-space:nowrap}@media(max-width:1050px){.app{grid-template-columns:220px 1fr}.kpis{grid-template-columns:repeat(3,1fr)}}@media(max-width:800px){.app{grid-template-columns:1fr}.side{height:auto;position:relative}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;width:auto}.navlabel{display:none}.content{padding:14px}.two,.three{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.form{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}.top{padding:10px;height:auto;gap:8px;flex-wrap:wrap}}
+.main{min-width:0;display:flex;flex-direction:column;min-height:100vh}.content{width:100%;flex:1 0 auto}.view{width:100%}.module-view .notice{line-height:1.6}.module-view table td{vertical-align:top}@media(max-width:900px){.app{grid-template-columns:190px minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:12px}}@media(max-width:600px){.app{grid-template-columns:1fr}.side{position:relative;height:auto}.form,.two,.three{grid-template-columns:1fr}}\n</style></head><body><div class="app"><aside class="side"><div class="brand">GEXORA AI<small>SMART FINANCE PLATFORM</small></div><nav class="nav">
+<button class="active" data-page="dashboard">◈ Dashboard</button><button data-page="transactions">↕ Transactions</button><button data-page="invoices">▤ Invoices</button><button data-page="matching">⇄ Invoice Matching</button><button data-page="reports">▥ Reports</button><button data-page="assistant">✧ AI Assistant</button>
+<div class="navlabel">20 CORE MODULES</div><button data-page="ledger">01 General Ledger</button><button data-page="receivables">02 Accounts Receivable</button><button data-page="payables">03 Accounts Payable</button><button data-page="bankrec">04 Bank Reconciliation</button><button data-page="realtime">05 Real-time Reporting</button><button data-page="close">06 Close Management</button><button data-page="revenue">07 Revenue Recognition</button><button data-page="entities">08 Multi-Entity &amp; Currency</button><button data-page="integrations">09 Integrations</button><button data-page="saas">10 SaaS Reporting</button><button data-page="audit">11 Audit &amp; Security</button><button data-page="workflow">12 Workflow Automation</button><button data-page="anomaly">13 Anomaly Detection</button><button data-page="prepaids">14 Prepaid Schedules</button><button data-page="contracts">15 Contract Interpretation</button><button data-page="flux">16 Flux Analysis</button><button data-page="jeautomation">17 Journal Entry Automation</button><button data-page="araging">18 AR Aging &amp; Reminders</button><button data-page="approvals">19 Approval Workflows</button><button data-page="cashflow">20 Cash Flow Insights</button></nav></aside>
+<div class="main"><header class="top"><div><strong>GEXORA AI</strong><small>Financial Intelligence for a Smarter Business</small></div><div><select id="lang"><option value="en">English</option><option value="ta">தமிழ்</option><option value="ar">العربية</option><option value="hi">हिन्दी</option></select>　<span class="pill">● LOCAL DEMO</span></div></header><main class="content">
+<div class="welcome"><div><h1 id="welcome">Welcome to GEXORA AI 👋</h1><div class="muted" id="subtitle">Your AI-powered finance, accounting and reporting workspace</div></div><span class="pill">Premium Finance Workspace</span></div>
+<section class="view active" id="dashboard"><div class="grid kpis"><div class="card metric"><label>Total Revenue</label><strong id="dIncome">₹0.00</strong><span class="trend">Saved transactions</span></div><div class="card metric"><label>Total Expenses</label><strong id="dExpense">₹0.00</strong><span class="trend">Saved transactions</span></div><div class="card metric"><label>Net Profit</label><strong id="dNet">₹0.00</strong><span class="trend">Income minus expenses</span></div><div class="card metric"><label>Outstanding Invoices</label><strong id="dPending">0</strong><span class="trend">Unpaid invoices</span></div><div class="card metric"><label>Total Invoices</label><strong id="dInvoices">0</strong><span class="trend">Invoice register</span></div><div class="card metric"><label>20-Module Amounts</label><strong id="dModuleAmount">₹0.00</strong><span class="trend">Reference total only</span></div><div class="card metric"><label>Module Records</label><strong id="dModuleRecords">0</strong><span class="trend">Saved across modules</span></div></div><div class="two section"><div class="card"><div class="head"><h2>Income vs Expenses</h2><span class="pill">Live local data</span></div><div id="dashChart" class="chart"></div><div class="actions" style="margin-top:8px;font-size:11px;color:var(--muted)"><span>■ Income</span><span style="color:#f0789b">■ Expenses</span></div><div class="muted" style="font-size:11px;margin-top:4px">Monthly totals from saved transactions</div></div><div class="card"><h2>Quick Actions</h2><div class="actions"><button class="btn gold" onclick="page('transactions')">＋ Add Transaction</button><button class="btn" onclick="page('invoices')">＋ Create Invoice</button><button class="btn" onclick="page('reports')">View Reports</button></div><div class="actions"><button class="btn" type="button" onclick="backupAll()">⬇ Download Data Backup</button><button class="btn" type="button" onclick="document.getElementById('restoreFile').click()">↥ Restore Backup</button><input id="restoreFile" type="file" accept="application/json,.json" style="display:none" onchange="restoreAll(event)"></div><div class="notice">Before restoring, download a backup of the current data. Restore replaces matching GEXORA records in this browser.</div><div class="notice">The dashboard uses records saved in this browser. No demo financial figures are presented as real. The 20-Module Amounts figure is a reference total across module records; it is not Revenue, Expenses, Profit, cash balance, or a reconciled accounting total.</div></div></div><div class="two section"><div class="card"><h2>Recent Transactions</h2><div id="recentTx"></div></div><div class="card"><h2>Recent Invoices</h2><div id="recentInv"></div></div></div><div class="notice">Prototype: data is stored locally in this browser. It is not yet a secure cloud database and does not sync between devices.</div></section>
+<section class="view" id="transactions"><div class="card"><div class="head"><h2>Add Transaction</h2><span class="pill">Shared records</span></div><form id="txForm" class="form"><div class="field"><label>Type</label><select id="txType"><option value="income">Income</option><option value="expense">Expense</option></select></div><div class="field"><label>Date</label><input id="txDate" type="date" required></div><div class="field"><label>Category</label><input id="txCategory" required placeholder="Sales, Rent..."></div><div class="field"><label>Amount (₹)</label><input id="txAmount" type="number" min=".01" step=".01" required></div><div class="field full"><label>Description</label><input id="txDesc"></div><div class="field full"><label>Reference</label><input id="txRef"></div><div class="field full"><button class="btn gold">Save Transaction</button></div></form></div><div class="card section"><div class="head"><h2>Transaction History</h2><button class="btn" onclick="exportTx()">Export CSV</button></div><div id="txTable"></div></div></section>
+<section class="view" id="invoices"><div class="card"><div class="head"><h2>Create Invoice</h2><span class="pill">Shared records</span></div><form id="invForm" class="form"><div class="field"><label>Invoice Number</label><input id="invNo" required></div><div class="field"><label>Invoice Date</label><input id="invDate" type="date" required></div><div class="field"><label>Due Date</label><input id="invDue" type="date" required></div><div class="field"><label>Customer</label><input id="invCustomer" required></div><div class="field"><label>Email</label><input id="invEmail" type="email"></div><div class="field"><label>Item / Description</label><input id="invItem" required></div><div class="field"><label>Quantity</label><input id="invQty" type="number" min=".01" step=".01" value="1" required></div><div class="field"><label>Unit Price (₹)</label><input id="invPrice" type="number" min="0" step=".01" required></div><div class="field"><label>Tax (%)</label><input id="invTax" type="number" min="0" max="100" step=".01" value="0"></div><div class="field"><label>Status</label><select id="invStatus"><option>Pending</option><option>Paid</option><option>Overdue</option></select></div><div class="field full"><label>Notes</label><textarea id="invNotes"></textarea></div><div class="field full"><button class="btn gold">Save Invoice</button></div></form></div><div class="card section"><div class="head"><h2>Invoice Register</h2><button class="btn" onclick="exportInv()">Export CSV</button></div><div id="invTable"></div></div></section>
+<section class="view" id="matching"><div class="card"><h2>Invoice Matching</h2><p class="muted">Compares invoice totals with saved income transactions by exact amount. Matches are suggestions for review, not proof of payment. No live bank connection is included.</p><div id="matchTable"></div></div></section>
+<section class="view" id="reports"><div class="grid"><div class="card metric"><label>Income</label><strong id="rIncome">₹0</strong></div><div class="card metric"><label>Expenses</label><strong id="rExpense">₹0</strong></div><div class="card metric"><label>Net</label><strong id="rNet">₹0</strong></div><div class="card metric"><label>Transactions</label><strong id="rCount">0</strong></div></div><div class="card section"><div class="head"><h2>Monthly Summary</h2><button class="btn" onclick="print()">Print / Save PDF</button></div><div id="monthly"></div></div><div class="card section"><h2>Category Summary</h2><div id="categories"></div></div><div class="card section"><h2>20-Module Summary</h2><div class="notice">Reference-only totals from the 20 module registers. These figures are not added to Income, Expenses, or Net Profit because modules may contain forecasts, approvals, balances, or duplicate references.</div><div id="moduleSummary"></div></div></section>
+
+
+<section class="view" id="receivables">
+ <div class="card">
+  <div class="head"><h2>Accounts Receivable</h2><span class="pill">Local receivables tracker</span></div>
+  <div class="notice">Track customer invoices, payments received, and outstanding balances. This module uses invoices saved in this browser. It does not connect to a bank or send payment reminders.</div>
+  <div class="stats">
+   <div class="stat"><span>Total Invoiced</span><strong id="arInvoiced">₹0.00</strong></div>
+   <div class="stat"><span>Payments Received</span><strong id="arReceived">₹0.00</strong></div>
+   <div class="stat"><span>Outstanding Balance</span><strong id="arOutstanding">₹0.00</strong></div>
+   <div class="stat"><span>Open Invoices</span><strong id="arOpen">0</strong></div>
+  </div>
+ </div>
+ <div class="card section">
+  <div class="head"><h2>Record Customer Payment</h2></div>
+  <form id="arPaymentForm" class="form">
+   <div class="field full"><label>Invoice</label><select id="arInvoice" required></select></div>
+   <div class="field"><label>Payment Date</label><input id="arDate" type="date" required></div>
+   <div class="field"><label>Amount Received (₹)</label><input id="arAmount" type="number" min="0.01" step="0.01" required></div>
+   <div class="field"><label>Payment Method</label><select id="arMethod"><option>Cash</option><option>Bank Transfer</option><option>UPI</option><option>Card</option><option>Cheque</option><option>Other</option></select></div>
+   <div class="field"><label>Reference</label><input id="arRef" placeholder="UTR / receipt number"></div>
+   <div class="field full"><label>Notes</label><input id="arNotes" placeholder="Optional note"></div>
+   <div class="field full"><button class="btn gold">Save Payment</button></div>
+  </form>
+ </div>
+ <div class="card section"><div class="head"><h2>Customer Outstanding Invoices</h2></div><div id="arInvoices"></div></div>
+ <div class="card section"><div class="head"><h2>Payment History</h2><button class="btn" onclick="exportAR()">Export CSV</button></div><div id="arPayments"></div></div>
+</section>
+
+<section class="view" id="ledger">
+ <div class="card">
+  <div class="head"><h2>General Ledger</h2><span class="pill">Local double-entry journal</span></div>
+  <div class="notice">Record a balanced journal entry by choosing one debit account and one credit account. This starter ledger is stored only in this browser; it is not yet an audited accounting ledger.</div>
+  <form id="glForm" class="form">
+   <div class="field"><label>Entry Date</label><input id="glDate" type="date" required></div>
+   <div class="field"><label>Reference</label><input id="glRef" placeholder="JE-001"></div>
+   <div class="field"><label>Debit Account</label><select id="glDebit"><option>Cash</option><option>Bank</option><option>Accounts Receivable</option><option>Accounts Payable</option><option>Sales Revenue</option><option>Service Revenue</option><option>Rent Expense</option><option>Utilities Expense</option><option>Owner Capital</option></select></div>
+   <div class="field"><label>Credit Account</label><select id="glCredit"><option>Sales Revenue</option><option>Service Revenue</option><option>Cash</option><option>Bank</option><option>Accounts Receivable</option><option>Accounts Payable</option><option>Rent Expense</option><option>Utilities Expense</option><option>Owner Capital</option></select></div>
+   <div class="field"><label>Amount (₹)</label><input id="glAmount" type="number" min="0.01" step="0.01" required></div>
+   <div class="field"><label>Description</label><input id="glDesc" placeholder="Describe this journal entry" required></div>
+   <div class="field full"><button class="btn gold">Save Journal Entry</button></div>
+  </form>
+ </div>
+ <div class="card section"><div class="head"><h2>Journal Register</h2><button class="btn" onclick="exportLedger()">Export CSV</button></div><div id="glTable"></div></div>
+ <div class="card section"><h2>Account Balances</h2><div id="glBalances"></div></div>
+</section>
+<section class="view" id="assistant"><div class="card"><h2>GEXORA AI Assistant</h2><div class="notice">Uses the existing Netlify function route. A response requires the backend and valid AI API configuration.</div><div class="chatlog" id="chatlog"></div><form id="chatForm"><div class="field"><label>Your question</label><textarea id="question" required placeholder="Ask a finance question..."></textarea></div><div class="actions"><button class="btn gold" id="send">Send to AI</button></div></form></div></section>
+<section class="view module-view" id="payables">
+<div class="card"><div class="head"><h2>03 Accounts Payable</h2><span class="pill">Local module</span></div>
+<div class="notice">Supplier bills, due dates, payment status and outstanding amounts. Data is stored in this browser only. External banking, payment, email, AI or ERP connections are not enabled.</div>
+<form class="form module-form" data-module="payables">
+<div class="field"><label>Supplier</label><input name="name" required maxlength="120" placeholder="Enter supplier"></div>
+<div class="field"><label>Bill / Reference</label><input name="reference" maxlength="120" placeholder="Enter bill / reference"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
+<div class="field"><label>Amount (₹, if applicable)</label><input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Status</label><select name="status"><option>Pending</option><option>Approved</option><option>Paid</option><option>Overdue</option></select></div>
+<div class="field"><label>Notes</label><input name="notes" maxlength="500" placeholder="Optional details"></div>
+<div class="field full"><button class="btn gold">Save Record</button></div></form></div>
+<div class="card section"><div class="head"><h2>03 Accounts Payable Register</h2><button class="btn" type="button" onclick="exportModule('payables')">Export CSV</button></div><div id="table-payables"></div></div></section>
+<section class="view module-view" id="bankrec">
+<div class="card"><div class="head"><h2>04 Bank Reconciliation</h2><span class="pill">Local module</span></div>
+<div class="notice">Import or enter bank statement lines and reconcile them against saved transactions. Data is stored in this browser only. External banking, payment, email, AI or ERP connections are not enabled.</div>
+<form class="form module-form" data-module="bankrec">
+<div class="field"><label>Bank Account</label><input name="name" required maxlength="120" placeholder="Enter bank account"></div>
+<div class="field"><label>Statement Reference</label><input name="reference" maxlength="120" placeholder="Enter statement reference"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
+<div class="field"><label>Amount (₹, if applicable)</label><input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Status</label><select name="status"><option>Unmatched</option><option>Matched</option><option>Review</option></select></div>
+<div class="field"><label>Notes</label><input name="notes" maxlength="500" placeholder="Optional details"></div>
+<div class="field full"><button class="btn gold">Save Record</button></div></form></div>
+<div class="card section"><div class="head"><h2>04 Bank Reconciliation Register</h2><button class="btn" type="button" onclick="exportModule('bankrec')">Export CSV</button></div><div id="table-bankrec"></div></div></section>
+<section class="view module-view" id="realtime">
+<div class="card"><div class="head"><h2>05 Real-time Reporting</h2><span class="pill">Local module</span></div>
+<div class="notice">Live operational snapshot based on records stored in this browser. Data is stored in this browser only. External banking, payment, email, AI or ERP connections are not enabled.</div>
+<form class="form module-form" data-module="realtime">
+<div class="field"><label>Report Name</label><input name="name" required maxlength="120" placeholder="Enter report name"></div>
+<div class="field"><label>Reporting Period</label><input name="reference" maxlength="120" placeholder="Enter reporting period"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
+<div class="field"><label>Amount (₹, if applicable)</label><input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Status</label><select name="status"><option>Draft</option><option>Reviewed</option><option>Final</option></select></div>
+<div class="field"><label>Notes</label><input name="notes" maxlength="500" placeholder="Optional details"></div>
+<div class="field full"><button class="btn gold">Save Record</button></div></form></div>
+<div class="card section"><div class="head"><h2>05 Real-time Reporting Register</h2><button class="btn" type="button" onclick="exportModule('realtime')">Export CSV</button></div><div id="table-realtime"></div></div></section>
+<section class="view module-view" id="close">
+<div class="card"><div class="head"><h2>06 Close Management</h2><span class="pill">Local module</span></div>
+<div class="notice">Track period-end close tasks, owners, due dates and completion. Data is stored in this browser only. External banking, payment, email, AI or ERP connections are not enabled.</div>
+<form class="form module-form" data-module="close">
+<div class="field"><label>Close Task</label><input name="name" required maxlength="120" placeholder="Enter close task"></div>
+<div class="field"><label>Owner</label><input name="reference" maxlength="120" placeholder="Enter owner"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
+<div class="field"><label>Amount (₹, if applicable)</label><input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Status</label><select name="status"><option>Not Started</option><option>In Progress</option><option>Blocked</option><option>Completed</option></select></div>
+<div class="field"><label>Notes</label><input name="notes" maxlength="500" placeholder="Optional details"></div>
+<div class="field full"><button class="btn gold">Save Record</button></div></form></div>
+<div class="card section"><div class="head"><h2>06 Close Management Register</h2><button class="btn" type="button" onclick="exportModule('close')">Export CSV</button></div><div id="table-close"></div></div></section>
+<section class="view module-view" id="revenue">
+<div class="card"><div class="head"><h2>07 Revenue Recognition</h2><span class="pill">Local module</span></div>
+<div class="notice">Track contract revenue schedules and recognized amounts. Data is stored in this browser only. External banking, payment, email, AI or ERP connections are not enabled.</div>
+<form class="form module-form" data-module="revenue">
+<div class="field"><label>Contract / Customer</label><input name="name" required maxlength="120" placeholder="Enter contract / customer"></div>
+<div class="field"><label>Recognition Period</label><input name="reference" maxlength="120" placeholder="Enter recognition period"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
+<div class="field"><label>Amount (₹, if applicable)</label><input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Status</label><select name="status"><option>Planned</option><option>Partially Recognized</option><option>Recognized</option></select></div>
+<div class="field"><label>Notes</label><input name="notes" maxlength="500" placeholder="Optional details"></div>
+<div class="field full"><button class="btn gold">Save Record</button></div></form></div>
+<div class="card section"><div class="head"><h2>07 Revenue Recognition Register</h2><button class="btn" type="button" onclick="exportModule('revenue')">Export CSV</button></div><div id="table-revenue"></div></div></section>
+<section class="view module-view" id="entities">
+<div class="card"><div class="head"><h2>08 Multi-Entity & Multi-Currency</h2><span class="pill">Local module</span></div>
+<div class="notice">Maintain entity and currency reference records (conversion rates are entered manually). Data is stored in this browser only. External banking, payment, email, AI or ERP connections are not enabled.</div>
+<form class="form module-form" data-module="entities">
+<div class="field"><label>Entity Name</label><input name="name" required maxlength="120" placeholder="Enter entity name"></div>
+<div class="field"><label>Base Currency</label><input name="reference" maxlength="120" placeholder="Enter base currency"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
+<div class="field"><label>Amount (₹, if applicable)</label><input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Status</label><select name="status"><option>Active</option><option>Inactive</option></select></div>
+<div class="field"><label>Notes</label><input name="notes" maxlength="500" placeholder="Optional details"></div>
+<div class="field full"><button class="btn gold">Save Record</button></div></form></div>
+<div class="card section"><div class="head"><h2>08 Multi-Entity & Multi-Currency Register</h2><button class="btn" type="button" onclick="exportModule('entities')">Export CSV</button></div><div id="table-entities"></div></div></section>
+<section class="view module-view" id="integrations">
+<div class="card"><div class="head"><h2>09 Integrations</h2><span class="pill">Local module</span></div>
+<div class="notice">Keep a register of planned and configured integrations; no live connectors are activated here. Data is stored in this browser only. External banking, payment, email, AI or ERP connections are not enabled.</div>
+<form class="form module-form" data-module="integrations">
+<div class="field"><label>Integration Name</label><input name="name" required maxlength="120" placeholder="Enter integration name"></div>
+<div class="field"><label>Provider</label><input name="reference" maxlength="120" placeholder="Enter provider"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
+<div class="field"><label>Amount (₹, if applicable)</label><input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Status</label><select name="status"><option>Planned</option><option>Configured</option><option>Needs Review</option></select></div>
+<div class="field"><label>Notes</label><input name="notes" maxlength="500" placeholder="Optional details"></div>
+<div class="field full"><button class="btn gold">Save Record</button></div></form></div>
+<div class="card section"><div class="head"><h2>09 Integrations Register</h2><button class="btn" type="button" onclick="exportModule('integrations')">Export CSV</button></div><div id="table-integrations"></div></div></section>
+<section class="view module-view" id="saas">
+<div class="card"><div class="head"><h2>10 SaaS Reporting</h2><span class="pill">Local module</span></div>
+<div class="notice">Track subscription metrics such as MRR, ARR, churn and customer counts. Data is stored in this browser only. External banking, payment, email, AI or ERP connections are not enabled.</div>
+<form class="form module-form" data-module="saas">
+<div class="field"><label>Metric Name</label><input name="name" required maxlength="120" placeholder="Enter metric name"></div>
+<div class="field"><label>Period</label><input name="reference" maxlength="120" placeholder="Enter period"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
+<div class="field"><label>Amount (₹, if applicable)</label><input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Status</label><select name="status"><option>Draft</option><option>Reviewed</option><option>Final</option></select></div>
+<div class="field"><label>Notes</label><input name="notes" maxlength="500" placeholder="Optional details"></div>
+<div class="field full"><button class="btn gold">Save Record</button></div></form></div>
+<div class="card section"><div class="head"><h2>10 SaaS Reporting Register</h2><button class="btn" type="button" onclick="exportModule('saas')">Export CSV</button></div><div id="table-saas"></div></div></section>
+<section class="view module-view" id="audit">
+<div class="card"><div class="head"><h2>11 Audit & Security</h2><span class="pill">Local module</span></div>
+<div class="notice">Maintain a local activity log of key actions and review notes. Data is stored in this browser only. External banking, payment, email, AI or ERP connections are not enabled.</div>
+<form class="form module-form" data-module="audit">
+<div class="field"><label>Activity</label><input name="name" required maxlength="120" placeholder="Enter activity"></div>
+<div class="field"><label>User / Role</label><input name="reference" maxlength="120" placeholder="Enter user / role"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
+<div class="field"><label>Amount (₹, if applicable)</label><input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Status</label><select name="status"><option>Open</option><option>Reviewed</option><option>Resolved</option></select></div>
+<div class="field"><label>Notes</label><input name="notes" maxlength="500" placeholder="Optional details"></div>
+<div class="field full"><button class="btn gold">Save Record</button></div></form></div>
+<div class="card section"><div class="head"><h2>11 Audit & Security Register</h2><button class="btn" type="button" onclick="exportModule('audit')">Export CSV</button></div><div id="table-audit"></div></div></section>
+<section class="view module-view" id="workflow">
+<div class="card"><div class="head"><h2>12 Workflow Automation</h2><span class="pill">Local module</span></div>
+<div class="notice">Create simple workflow rules and track their execution status; no background automation runs. Data is stored in this browser only. External banking, payment, email, AI or ERP connections are not enabled.</div>
+<form class="form module-form" data-module="workflow">
+<div class="field"><label>Workflow Name</label><input name="name" required maxlength="120" placeholder="Enter workflow name"></div>
+<div class="field"><label>Trigger</label><input name="reference" maxlength="120" placeholder="Enter trigger"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
+<div class="field"><label>Amount (₹, if applicable)</label><input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Status</label><select name="status"><option>Draft</option><option>Active</option><option>Paused</option></select></div>
+<div class="field"><label>Notes</label><input name="notes" maxlength="500" placeholder="Optional details"></div>
+<div class="field full"><button class="btn gold">Save Record</button></div></form></div>
+<div class="card section"><div class="head"><h2>12 Workflow Automation Register</h2><button class="btn" type="button" onclick="exportModule('workflow')">Export CSV</button></div><div id="table-workflow"></div></div></section>
+<section class="view module-view" id="anomaly">
+<div class="card"><div class="head"><h2>13 Anomaly Detection</h2><span class="pill">Local module</span></div>
+<div class="notice">Record unusual transactions for manual review; this module does not run AI detection. Data is stored in this browser only. External banking, payment, email, AI or ERP connections are not enabled.</div>
+<form class="form module-form" data-module="anomaly">
+<div class="field"><label>Flag / Transaction</label><input name="name" required maxlength="120" placeholder="Enter flag / transaction"></div>
+<div class="field"><label>Reason</label><input name="reference" maxlength="120" placeholder="Enter reason"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
+<div class="field"><label>Amount (₹, if applicable)</label><input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Status</label><select name="status"><option>Open</option><option>Investigating</option><option>Resolved</option></select></div>
+<div class="field"><label>Notes</label><input name="notes" maxlength="500" placeholder="Optional details"></div>
+<div class="field full"><button class="btn gold">Save Record</button></div></form></div>
+<div class="card section"><div class="head"><h2>13 Anomaly Detection Register</h2><button class="btn" type="button" onclick="exportModule('anomaly')">Export CSV</button></div><div id="table-anomaly"></div></div></section>
+<section class="view module-view" id="prepaids">
+<div class="card"><div class="head"><h2>14 Prepaid Schedules</h2><span class="pill">Local module</span></div>
+<div class="notice">Track prepaid expenses, coverage dates and monthly allocation amounts. Data is stored in this browser only. External banking, payment, email, AI or ERP connections are not enabled.</div>
+<form class="form module-form" data-module="prepaids">
+<div class="field"><label>Prepaid Item</label><input name="name" required maxlength="120" placeholder="Enter prepaid item"></div>
+<div class="field"><label>Coverage Period</label><input name="reference" maxlength="120" placeholder="Enter coverage period"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
+<div class="field"><label>Amount (₹, if applicable)</label><input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Status</label><select name="status"><option>Active</option><option>Completed</option></select></div>
+<div class="field"><label>Notes</label><input name="notes" maxlength="500" placeholder="Optional details"></div>
+<div class="field full"><button class="btn gold">Save Record</button></div></form></div>
+<div class="card section"><div class="head"><h2>14 Prepaid Schedules Register</h2><button class="btn" type="button" onclick="exportModule('prepaids')">Export CSV</button></div><div id="table-prepaids"></div></div></section>
+<section class="view module-view" id="contracts">
+<div class="card"><div class="head"><h2>15 Contract Interpretation</h2><span class="pill">Local module</span></div>
+<div class="notice">Register contract obligations, key dates and manual interpretation notes. Data is stored in this browser only. External banking, payment, email, AI or ERP connections are not enabled.</div>
+<form class="form module-form" data-module="contracts">
+<div class="field"><label>Contract Name</label><input name="name" required maxlength="120" placeholder="Enter contract name"></div>
+<div class="field"><label>Counterparty</label><input name="reference" maxlength="120" placeholder="Enter counterparty"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
+<div class="field"><label>Amount (₹, if applicable)</label><input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Status</label><select name="status"><option>Draft</option><option>In Review</option><option>Approved</option></select></div>
+<div class="field"><label>Notes</label><input name="notes" maxlength="500" placeholder="Optional details"></div>
+<div class="field full"><button class="btn gold">Save Record</button></div></form></div>
+<div class="card section"><div class="head"><h2>15 Contract Interpretation Register</h2><button class="btn" type="button" onclick="exportModule('contracts')">Export CSV</button></div><div id="table-contracts"></div></div></section>
+<section class="view module-view" id="flux">
+<div class="card"><div class="head"><h2>16 Flux Analysis</h2><span class="pill">Local module</span></div>
+<div class="notice">Compare current and prior period values and record variance explanations. Data is stored in this browser only. External banking, payment, email, AI or ERP connections are not enabled.</div>
+<form class="form module-form" data-module="flux">
+<div class="field"><label>Account / Metric</label><input name="name" required maxlength="120" placeholder="Enter account / metric"></div>
+<div class="field"><label>Period</label><input name="reference" maxlength="120" placeholder="Enter period"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
+<div class="field"><label>Amount (₹, if applicable)</label><input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Status</label><select name="status"><option>Needs Explanation</option><option>Explained</option><option>Reviewed</option></select></div>
+<div class="field"><label>Notes</label><input name="notes" maxlength="500" placeholder="Optional details"></div>
+<div class="field full"><button class="btn gold">Save Record</button></div></form></div>
+<div class="card section"><div class="head"><h2>16 Flux Analysis Register</h2><button class="btn" type="button" onclick="exportModule('flux')">Export CSV</button></div><div id="table-flux"></div></div></section>
+<section class="view module-view" id="jeautomation">
+<div class="card"><div class="head"><h2>17 Journal Entry Automation</h2><span class="pill">Local module</span></div>
+<div class="notice">Prepare recurring journal entry templates for review before posting. Data is stored in this browser only. External banking, payment, email, AI or ERP connections are not enabled.</div>
+<form class="form module-form" data-module="jeautomation">
+<div class="field"><label>Journal Template</label><input name="name" required maxlength="120" placeholder="Enter journal template"></div>
+<div class="field"><label>Frequency</label><input name="reference" maxlength="120" placeholder="Enter frequency"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
+<div class="field"><label>Amount (₹, if applicable)</label><input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Status</label><select name="status"><option>Draft</option><option>Pending Approval</option><option>Approved</option></select></div>
+<div class="field"><label>Notes</label><input name="notes" maxlength="500" placeholder="Optional details"></div>
+<div class="field full"><button class="btn gold">Save Record</button></div></form></div>
+<div class="card section"><div class="head"><h2>17 Journal Entry Automation Register</h2><button class="btn" type="button" onclick="exportModule('jeautomation')">Export CSV</button></div><div id="table-jeautomation"></div></div></section>
+<section class="view module-view" id="araging">
+<div class="card"><div class="head"><h2>18 AR Aging & Reminders</h2><span class="pill">Local module</span></div>
+<div class="notice">Review invoice aging buckets and log reminder actions; reminders are not sent automatically. Data is stored in this browser only. External banking, payment, email, AI or ERP connections are not enabled.</div>
+<form class="form module-form" data-module="araging">
+<div class="field"><label>Customer / Invoice</label><input name="name" required maxlength="120" placeholder="Enter customer / invoice"></div>
+<div class="field"><label>Aging Bucket</label><input name="reference" maxlength="120" placeholder="Enter aging bucket"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
+<div class="field"><label>Amount (₹, if applicable)</label><input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Status</label><select name="status"><option>Current</option><option>1–30 Days</option><option>31–60 Days</option><option>61–90 Days</option><option>90+ Days</option></select></div>
+<div class="field"><label>Notes</label><input name="notes" maxlength="500" placeholder="Optional details"></div>
+<div class="field full"><button class="btn gold">Save Record</button></div></form></div>
+<div class="card section"><div class="head"><h2>18 AR Aging & Reminders Register</h2><button class="btn" type="button" onclick="exportModule('araging')">Export CSV</button></div><div id="table-araging"></div></div></section>
+<section class="view module-view" id="approvals">
+<div class="card"><div class="head"><h2>19 Approval Workflows</h2><span class="pill">Local module</span></div>
+<div class="notice">Submit finance items for manual approval and record decisions. Data is stored in this browser only. External banking, payment, email, AI or ERP connections are not enabled.</div>
+<form class="form module-form" data-module="approvals">
+<div class="field"><label>Approval Item</label><input name="name" required maxlength="120" placeholder="Enter approval item"></div>
+<div class="field"><label>Approver</label><input name="reference" maxlength="120" placeholder="Enter approver"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
+<div class="field"><label>Amount (₹, if applicable)</label><input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Status</label><select name="status"><option>Pending</option><option>Approved</option><option>Rejected</option></select></div>
+<div class="field"><label>Notes</label><input name="notes" maxlength="500" placeholder="Optional details"></div>
+<div class="field full"><button class="btn gold">Save Record</button></div></form></div>
+<div class="card section"><div class="head"><h2>19 Approval Workflows Register</h2><button class="btn" type="button" onclick="exportModule('approvals')">Export CSV</button></div><div id="table-approvals"></div></div></section>
+<section class="view module-view" id="cashflow">
+<div class="card"><div class="head"><h2>20 Cash Flow Insights</h2><span class="pill">Local module</span></div>
+<div class="notice">Create cash flow forecasts using manually entered expected inflows and outflows. Data is stored in this browser only. External banking, payment, email, AI or ERP connections are not enabled.</div>
+<form class="form module-form" data-module="cashflow">
+<div class="field"><label>Forecast Item</label><input name="name" required maxlength="120" placeholder="Enter forecast item"></div>
+<div class="field"><label>Forecast Period</label><input name="reference" maxlength="120" placeholder="Enter forecast period"></div>
+<div class="field"><label>Date</label><input name="date" type="date"></div>
+<div class="field"><label>Amount (₹, if applicable)</label><input name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Status</label><select name="status"><option>Expected</option><option>Confirmed</option><option>Cancelled</option></select></div>
+<div class="field"><label>Notes</label><input name="notes" maxlength="500" placeholder="Optional details"></div>
+<div class="field full"><button class="btn gold">Save Record</button></div></form></div>
+<div class="card section"><div class="head"><h2>20 Cash Flow Insights Register</h2><button class="btn" type="button" onclick="exportModule('cashflow')">Export CSV</button></div><div id="table-cashflow"></div></div></section>
+</main></div></div>
 <script>
-const featurePages={
- transactions:{title:'Transactions',url:'/GEXORA_AI_Transactions_Ready.html'},
- invoices:{title:'Invoices',url:'/GEXORA_AI_Invoices_Ready.html'},
- matching:{title:'Invoice Matching',url:'/GEXORA_AI_Invoice_Matching_Ready.html'},
- reports:{title:'Financial Reports',url:'/GEXORA_AI_Reports_Ready.html'}
-};
-const navButtons=[...document.querySelectorAll('.nav button')],heading=document.getElementById('heading');
-const dashboard=document.getElementById('dashboard'),assistant=document.getElementById('assistant'),feature=document.getElementById('feature'),featureFrame=document.getElementById('featureFrame');
-function showPage(page){
- dashboard.hidden=page!=='dashboard';
- assistant.hidden=page!=='assistant';
- feature.hidden=!featurePages[page];
- navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- const names={dashboard:'Dashboard Overview',transactions:'Transactions',invoices:'Invoices',matching:'Invoice Matching',reports:'Financial Reports',assistant:'AI Assistant'};
- heading.textContent=names[page]||'Dashboard';
- if(featurePages[page] && featureFrame.src!==location.origin+featurePages[page].url) featureFrame.src=featurePages[page].url;
+const TK='gexora_transactions_v1',IK='gexora_invoice_records_v1',GK='gexora_general_ledger_v1',ARK='gexora_ar_payments_v1';function load(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}}let tx=load(TK).map((x,i)=>({id:x.id||'oldtx'+i,type:x.type||'expense',date:x.date||'',category:x.category||'Other',amount:Number(x.amount)||0,description:x.description||'',reference:x.reference||''})),inv=load(IK).map((x,i)=>({id:x.id||'oldinv'+i,number:x.number||x.invoiceNo||x.invoiceNumber||'INV-'+(i+1),date:x.date||'',dueDate:x.dueDate||x.due||'',customer:x.customer||x.customerName||'',email:x.email||'',item:x.item||x.description||'',qty:Number(x.qty)||1,price:Number(x.price??x.unitPrice)||0,tax:Number(x.tax??x.taxRate)||0,status:x.status||'Pending',notes:x.notes||''}));
+let arPayments=load(ARK).map((x,i)=>({id:x.id||'arp'+i,invoiceId:x.invoiceId||'',date:x.date||'',amount:Number(x.amount)||0,method:x.method||'Other',ref:x.ref||'',notes:x.notes||''}));
+let gl=load(GK).map((x,i)=>({id:x.id||'gl'+i,date:x.date||'',ref:x.ref||'',debit:x.debit||'Cash',credit:x.credit||'Sales Revenue',amount:Number(x.amount)||0,description:x.description||''}));
+const $=id=>document.getElementById(id),money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function save(){localStorage.setItem(TK,JSON.stringify(tx));localStorage.setItem(IK,JSON.stringify(inv))}function sum(type){return tx.filter(t=>t.type===type).reduce((a,t)=>a+t.amount,0)}function total(i){let n=i.qty*i.price;return n+n*i.tax/100}function tbl(h,rows){return rows.length?'<div style="overflow:auto"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>':'<div class="empty">No records yet.</div>'}
+const MODULES={"payables": {"title": "Accounts Payable", "fields": ["name", "reference", "date", "amount", "status", "notes"]}, "bankrec": {"title": "Bank Reconciliation", "fields": ["name", "reference", "date", "amount", "status", "notes"]}, "realtime": {"title": "Real-time Reporting", "fields": ["name", "reference", "date", "amount", "status", "notes"]}, "close": {"title": "Close Management", "fields": ["name", "reference", "date", "amount", "status", "notes"]}, "revenue": {"title": "Revenue Recognition", "fields": ["name", "reference", "date", "amount", "status", "notes"]}, "entities": {"title": "Multi-Entity & Multi-Currency", "fields": ["name", "reference", "date", "amount", "status", "notes"]}, "integrations": {"title": "Integrations", "fields": ["name", "reference", "date", "amount", "status", "notes"]}, "saas": {"title": "SaaS Reporting", "fields": ["name", "reference", "date", "amount", "status", "notes"]}, "audit": {"title": "Audit & Security", "fields": ["name", "reference", "date", "amount", "status", "notes"]}, "workflow": {"title": "Workflow Automation", "fields": ["name", "reference", "date", "amount", "status", "notes"]}, "anomaly": {"title": "Anomaly Detection", "fields": ["name", "reference", "date", "amount", "status", "notes"]}, "prepaids": {"title": "Prepaid Schedules", "fields": ["name", "reference", "date", "amount", "status", "notes"]}, "contracts": {"title": "Contract Interpretation", "fields": ["name", "reference", "date", "amount", "status", "notes"]}, "flux": {"title": "Flux Analysis", "fields": ["name", "reference", "date", "amount", "status", "notes"]}, "jeautomation": {"title": "Journal Entry Automation", "fields": ["name", "reference", "date", "amount", "status", "notes"]}, "araging": {"title": "AR Aging & Reminders", "fields": ["name", "reference", "date", "amount", "status", "notes"]}, "approvals": {"title": "Approval Workflows", "fields": ["name", "reference", "date", "amount", "status", "notes"]}, "cashflow": {"title": "Cash Flow Insights", "fields": ["name", "reference", "date", "amount", "status", "notes"]}};
+let moduleData={};Object.keys(MODULES).forEach(k=>{try{moduleData[k]=JSON.parse(localStorage.getItem('gexora_'+k+'_v1')||'[]')}catch(e){moduleData[k]=[]}});
+function renderModules(){Object.keys(MODULES).forEach(k=>{let rows=moduleData[k]||[];let target=$('table-'+k);if(!target)return;target.innerHTML=tbl(['Name','Reference','Date','Amount','Status','Notes',''],rows.slice().reverse().map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.reference)}</td><td>${esc(r.date)}</td><td>${r.amount?money(r.amount):'—'}</td><td>${esc(r.status)}</td><td>${esc(r.notes)}</td><td><button class="btn red" onclick="deleteModuleRecord('${k}','${r.id}')">Delete</button></td></tr>`))})}
+function deleteModuleRecord(k,id){if(!confirm('Delete this record?'))return;moduleData[k]=(moduleData[k]||[]).filter(r=>r.id!==id);localStorage.setItem('gexora_'+k+'_v1',JSON.stringify(moduleData[k]));renderModules()}
+function exportModule(k){let rows=moduleData[k]||[];csv('gexora-'+k+'.csv',[['Name','Reference','Date','Amount','Status','Notes'],...rows.map(r=>[r.name,r.reference,r.date,r.amount,r.status,r.notes])])}
+document.querySelectorAll('.module-form').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();let k=form.dataset.module,d=new FormData(form),r={id:uid(),name:d.get('name').trim(),reference:d.get('reference').trim(),date:d.get('date'),amount:Number(d.get('amount'))||0,status:d.get('status'),notes:d.get('notes').trim()};moduleData[k].push(r);localStorage.setItem('gexora_'+k+'_v1',JSON.stringify(moduleData[k]));form.reset();renderModules();alert('Record saved.')}));
+function backupAll(){
+ const keys=[TK,IK,GK,ARK,...Object.keys(MODULES).map(k=>'gexora_'+k+'_v1')];
+ const data={app:'GEXORA AI',version:2,exportedAt:new Date().toISOString(),records:{}};
+ keys.forEach(k=>{try{data.records[k]=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){data.records[k]=[]}});
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='GEXORA_AI_Backup_'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-const input=document.getElementById('prompt'),send=document.getElementById('send'),messages=document.getElementById('messages');
-function addMessage(text,kind){const d=document.createElement('div');d.className='msg '+kind;d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
-async function ask(){const question=input.value.trim();if(!question)return;addMessage(question,'user');input.value='';send.disabled=true;send.textContent='...';const waiting=document.createElement('div');waiting.className='msg bot';waiting.textContent='GEXORA AI பதில் தயாரிக்கிறது...';messages.appendChild(waiting);
-try{const r=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:question})});const data=await r.json();waiting.remove();if(!r.ok)throw new Error(data.error||'Request failed');addMessage(data.reply||'பதில் கிடைக்கவில்லை.','bot')}catch(e){waiting.remove();addMessage('மன்னிக்கவும்: '+e.message,'bot')}finally{send.disabled=false;send.textContent='Send';input.focus()}}
-send.addEventListener('click',ask);input.addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+function restoreAll(e){
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ const allowed=new Set([TK,IK,GK,ARK,...Object.keys(MODULES).map(k=>'gexora_'+k+'_v1')]);
+ const reader=new FileReader();
+ reader.onload=()=>{try{
+  const d=JSON.parse(reader.result);
+  if(d.app!=='GEXORA AI'||!d.records||typeof d.records!=='object')throw Error('Not a GEXORA backup');
+  const entries=Object.entries(d.records).filter(([k,v])=>allowed.has(k)&&Array.isArray(v));
+  if(!entries.length)throw Error('No supported GEXORA records found');
+  if(!confirm('Restore '+entries.length+' data groups? Matching records in this browser will be replaced. Please make sure you have downloaded a backup of current data first.')){e.target.value='';return;}
+  entries.forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)));
+  alert('GEXORA AI data restored. The page will now reload.');location.reload();
+ }catch(err){alert('Restore failed. Please select a valid GEXORA AI backup JSON file.');}
+ finally{e.target.value='';}};
+ reader.readAsText(f);
+}
+function render(){let income=sum('income'),expense=sum('expense');$('dIncome').textContent=money(income);$('dExpense').textContent=money(expense);$('dNet').textContent=money(income-expense);$('dPending').textContent=inv.filter(i=>i.status!=='Paid').length;$('dInvoices').textContent=inv.length;
+let moduleSummaryRows=[];
+let moduleAmountTotal=0,moduleRecordTotal=0;
+const moduleLabels={
+ledger:'01 General Ledger',receivables:'02 Accounts Receivable',payables:'03 Accounts Payable',
+bankrec:'04 Bank Reconciliation',realtime:'05 Real-time Reporting',close:'06 Close Management',
+revenue:'07 Revenue Recognition',entities:'08 Multi-Entity & Multi-Currency',integrations:'09 Integrations',
+saas:'10 SaaS Reporting',audit:'11 Audit & Security',workflow:'12 Workflow Automation',
+anomaly:'13 Anomaly Detection',prepaids:'14 Prepaid Schedules',contracts:'15 Contract Interpretation',
+flux:'16 Flux Analysis',jeautomation:'17 Journal Entry Automation',araging:'18 AR Aging & Reminders',
+approvals:'19 Approval Workflows',cashflow:'20 Cash Flow Insights'
+};
+Object.keys(moduleLabels).forEach(k=>{
+ let rows=k==='ledger'?gl:k==='receivables'?inv:(moduleData[k]||[]);
+ let amount=k==='ledger'?gl.reduce((a,r)=>a+(Number(r.amount)||0),0):k==='receivables'?inv.reduce((a,r)=>a+total(r),0):rows.reduce((a,r)=>a+(Number(r.amount)||0),0);
+ moduleAmountTotal+=amount;moduleRecordTotal+=rows.length;
+ moduleSummaryRows.push(`<tr><td>${esc(moduleLabels[k])}</td><td>${rows.length}</td><td>${money(amount)}</td></tr>`);
+});
+$('dModuleAmount').textContent=money(moduleAmountTotal);
+$('dModuleRecords').textContent=moduleRecordTotal;
+$('moduleSummary').innerHTML=tbl(['Module','Records','Amount (reference only)'],moduleSummaryRows);
+$('rIncome').textContent=money(income);$('rExpense').textContent=money(expense);$('rNet').textContent=money(income-expense);$('rCount').textContent=tx.length;
+let sorted=[...tx].sort((a,b)=>b.date.localeCompare(a.date));$('recentTx').innerHTML=tbl(['Date','Type','Category','Amount'],sorted.slice(0,5).map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.type)}</td><td>${esc(t.category)}</td><td>${money(t.amount)}</td></tr>`));$('recentInv').innerHTML=tbl(['Invoice','Customer','Total','Status'],inv.slice(-5).reverse().map(i=>`<tr><td>${esc(i.number)}</td><td>${esc(i.customer)}</td><td>${money(total(i))}</td><td>${esc(i.status)}</td></tr>`));
+$('txTable').innerHTML=tbl(['Date','Type','Category','Description','Amount',''],sorted.map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.type)}</td><td>${esc(t.category)}</td><td>${esc(t.description)}</td><td>${money(t.amount)}</td><td><button class="btn red" onclick="delTx('${t.id}')">Delete</button></td></tr>`));
+$('invTable').innerHTML=tbl(['Invoice','Date','Due','Customer','Total','Status',''],[...inv].reverse().map(i=>`<tr><td>${esc(i.number)}</td><td>${esc(i.date)}</td><td>${esc(i.dueDate)}</td><td>${esc(i.customer)}</td><td>${money(total(i))}</td><td><select onchange="setStatus('${i.id}',this.value)"><option ${i.status==='Pending'?'selected':''}>Pending</option><option ${i.status==='Paid'?'selected':''}>Paid</option><option ${i.status==='Overdue'?'selected':''}>Overdue</option></select></td><td><button class="btn red" onclick="delInv('${i.id}')">Delete</button></td></tr>`));
+$('matchTable').innerHTML=tbl(['Invoice','Customer','Total','Matching income date','Review'],inv.map(i=>{let m=tx.filter(t=>t.type==='income'&&Math.abs(t.amount-total(i))<.01);return `<tr><td>${esc(i.number)}</td><td>${esc(i.customer)}</td><td>${money(total(i))}</td><td>${m.length?m.map(x=>esc(x.date)).join(', '):'—'}</td><td>${i.status==='Paid'?'Marked paid':m.length?'Amount match — review':'No match'}</td></tr>`}));
+let months={};tx.forEach(t=>{let k=(t.date||'Undated').slice(0,7);months[k]??={income:0,expense:0,count:0};months[k][t.type]+=t.amount;months[k].count++});$('monthly').innerHTML=tbl(['Month','Income','Expenses','Net','Entries'],Object.entries(months).sort().reverse().map(([k,v])=>`<tr><td>${esc(k)}</td><td>${money(v.income)}</td><td>${money(v.expense)}</td><td>${money(v.income-v.expense)}</td><td>${v.count}</td></tr>`));let cats={};tx.forEach(t=>{let k=t.type+' · '+t.category;cats[k]=(cats[k]||0)+t.amount});$('categories').innerHTML=tbl(['Type · Category','Total'],Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${money(v)}</td></tr>`));
+let arPaidFor=id=>arPayments.filter(p=>p.invoiceId===id).reduce((a,p)=>a+p.amount,0);
+let arOpenInv=inv.filter(i=>Math.max(0,total(i)-arPaidFor(i.id))>.009);
+$('arInvoiced').textContent=money(inv.reduce((a,i)=>a+total(i),0));
+$('arReceived').textContent=money(arPayments.reduce((a,p)=>a+p.amount,0));
+$('arOutstanding').textContent=money(inv.reduce((a,i)=>a+Math.max(0,total(i)-arPaidFor(i.id)),0));
+$('arOpen').textContent=arOpenInv.length;
+$('arInvoice').innerHTML=arOpenInv.length?arOpenInv.map(i=>`<option value="${esc(i.id)}">${esc(i.number)} · ${esc(i.customer)} · Balance ${money(Math.max(0,total(i)-arPaidFor(i.id)))}</option>`).join(''):'<option value="">No outstanding invoices</option>';
+$('arInvoices').innerHTML=tbl(['Invoice','Customer','Due Date','Invoice Total','Received','Balance','Status'],inv.map(i=>{let paid=arPaidFor(i.id),bal=Math.max(0,total(i)-paid);return `<tr><td>${esc(i.number)}</td><td>${esc(i.customer)}</td><td>${esc(i.dueDate)}</td><td>${money(total(i))}</td><td>${money(paid)}</td><td>${money(bal)}</td><td>${bal<.01?'Paid':paid>0?'Part-paid':'Unpaid'}</td></tr>`}));
+$('arPayments').innerHTML=tbl(['Date','Invoice','Amount','Method','Reference','Notes'],[...arPayments].reverse().map(p=>{let invoice=inv.find(i=>i.id===p.invoiceId);return `<tr><td>${esc(p.date)}</td><td>${esc(invoice?invoice.number:'Invoice removed')}</td><td>${money(p.amount)}</td><td>${esc(p.method)}</td><td>${esc(p.ref)}</td><td>${esc(p.notes)}</td></tr>`}));
+$('glTable').innerHTML=tbl(['Date','Reference','Debit Account','Credit Account','Description','Amount',''],[...gl].reverse().map(g=>`<tr><td>${esc(g.date)}</td><td>${esc(g.ref)}</td><td>${esc(g.debit)}</td><td>${esc(g.credit)}</td><td>${esc(g.description)}</td><td>${money(g.amount)}</td><td><button class="btn red" onclick="delGL('${g.id}')">Delete</button></td></tr>`));
+let balances={};gl.forEach(g=>{balances[g.debit]??=0;balances[g.credit]??=0;balances[g.debit]+=g.amount;balances[g.credit]-=g.amount});$('glBalances').innerHTML=tbl(['Account','Net movement (debit positive)'],Object.entries(balances).sort((a,b)=>a[0].localeCompare(b[0])).map(([a,v])=>`<tr><td>${esc(a)}</td><td>${money(v)}</td></tr>`));
+const chartMonths=Object.entries(months).sort((a,b)=>a[0].localeCompare(b[0])).slice(-6);
+const chartMax=Math.max(1,...chartMonths.flatMap(([,v])=>[v.income,v.expense]));
+$('dashChart').innerHTML=chartMonths.length?chartMonths.map(([k,v])=>{
+ const ih=v.income?Math.max(4,v.income/chartMax*100):0,eh=v.expense?Math.max(4,v.expense/chartMax*100):0;
+ return `<div class="chart-group"><div class="chart-bars"><div class="bar" title="Income ${money(v.income)}" style="height:${ih}%"></div><div class="bar exp" title="Expenses ${money(v.expense)}" style="height:${eh}%"></div></div><span class="chart-label">${esc(k==='Undated'?'Undated':k.slice(5))}</span></div>`;
+ }).join(''):'<div class="muted" style="align-self:center;margin:auto">Add transactions to view chart.</div>';
+renderModules();}
+function page(id){
+ document.querySelectorAll('.view').forEach(v=>{const show=v.id===id;v.classList.toggle('active',show);v.style.display=show?'block':'none';});
+ document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ let titles={dashboard:'Welcome to GEXORA AI 👋',transactions:'Transactions',invoices:'Invoices',matching:'Invoice Matching',reports:'Financial Reports',assistant:'AI Assistant',ledger:'General Ledger',receivables:'Accounts Receivable',payables:'Accounts Payable',bankrec:'Bank Reconciliation',realtime:'Real-time Reporting',close:'Close Management',revenue:'Revenue Recognition',entities:'Multi-Entity & Multi-Currency',integrations:'Integrations',saas:'SaaS Reporting',audit:'Audit & Security',workflow:'Workflow Automation',anomaly:'Anomaly Detection',prepaids:'Prepaid Schedules',contracts:'Contract Interpretation',flux:'Flux Analysis',jeautomation:'Journal Entry Automation',araging:'AR Aging & Reminders',approvals:'Approval Workflows',cashflow:'Cash Flow Insights'};
+ $('welcome').textContent=titles[id]||'Welcome to GEXORA AI 👋';
+ $('subtitle').textContent=id==='dashboard'?'Your AI-powered finance, accounting and reporting workspace':'Manage your '+id+' in one workspace';
+ try{render()}catch(err){console.error('GEXORA render:',err)}
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page||'dashboard')));
+page('dashboard');
+function uid(){return 'gx-'+Date.now()+'-'+Math.random().toString(16).slice(2)}$('txDate').value=new Date().toISOString().slice(0,10);$('invDate').value=new Date().toISOString().slice(0,10);$('invDue').value=new Date(Date.now()+14*864e5).toISOString().slice(0,10);
+
+
+$('arDate').value=new Date().toISOString().slice(0,10);
+$('arPaymentForm').onsubmit=e=>{e.preventDefault();let invoiceId=$('arInvoice').value,invoice=inv.find(i=>i.id===invoiceId),amount=Number($('arAmount').value);if(!invoice)return alert('Create an invoice before recording a payment.');let already=arPayments.filter(p=>p.invoiceId===invoiceId).reduce((a,p)=>a+p.amount,0),balance=Math.max(0,total(invoice)-already);if(!(amount>0))return alert('Enter an amount greater than zero.');if(amount>balance+.001)return alert('Payment exceeds the outstanding balance of '+money(balance));arPayments.push({id:uid(),invoiceId,date:$('arDate').value,amount,method:$('arMethod').value,ref:$('arRef').value.trim(),notes:$('arNotes').value.trim()});localStorage.setItem(ARK,JSON.stringify(arPayments));let newPaid=already+amount;if(newPaid>=total(invoice)-.001)invoice.status='Paid';else invoice.status='Pending';save();e.target.reset();$('arDate').value=new Date().toISOString().slice(0,10);render();alert('Payment saved successfully.')};
+function exportAR(){csv('gexora-accounts-receivable.csv',[['Date','Invoice','Customer','Amount','Method','Reference','Notes'],...arPayments.map(p=>{let i=inv.find(x=>x.id===p.invoiceId)||{};return[p.date,i.number||'',i.customer||'',p.amount,p.method,p.ref,p.notes]})])}
+$('glDate').value=new Date().toISOString().slice(0,10);
+$('glForm').onsubmit=e=>{e.preventDefault();let amount=Number($('glAmount').value),debit=$('glDebit').value,credit=$('glCredit').value;if(debit===credit)return alert('Choose two different accounts.');if(!(amount>0))return alert('Enter an amount greater than zero.');gl.push({id:uid(),date:$('glDate').value,ref:$('glRef').value.trim()||'JE-'+String(gl.length+1).padStart(3,'0'),debit,credit,amount,description:$('glDesc').value.trim()});localStorage.setItem(GK,JSON.stringify(gl));e.target.reset();$('glDate').value=new Date().toISOString().slice(0,10);render()};
+function delGL(id){if(confirm('Delete this journal entry?')){gl=gl.filter(g=>g.id!==id);localStorage.setItem(GK,JSON.stringify(gl));render()}}
+function exportLedger(){csv('gexora-general-ledger.csv',[['Date','Reference','Debit Account','Credit Account','Amount','Description'],...gl.map(g=>[g.date,g.ref,g.debit,g.credit,g.amount,g.description])])}
+$('txForm').onsubmit=e=>{e.preventDefault();tx.push({id:uid(),type:$('txType').value,date:$('txDate').value,category:$('txCategory').value.trim(),amount:Number($('txAmount').value),description:$('txDesc').value,reference:$('txRef').value});save();e.target.reset();$('txDate').value=new Date().toISOString().slice(0,10);render()};
+$('invForm').onsubmit=e=>{e.preventDefault();if(inv.some(i=>i.number===$('invNo').value.trim()))return alert('Invoice number already exists.');inv.push({id:uid(),number:$('invNo').value.trim(),date:$('invDate').value,dueDate:$('invDue').value,customer:$('invCustomer').value.trim(),email:$('invEmail').value,item:$('invItem').value,qty:Number($('invQty').value),price:Number($('invPrice').value),tax:Number($('invTax').value),status:$('invStatus').value,notes:$('invNotes').value});save();e.target.reset();$('invDate').value=new Date().toISOString().slice(0,10);$('invDue').value=new Date(Date.now()+14*864e5).toISOString().slice(0,10);$('invQty').value=1;$('invTax').value=0;render()};
+function delTx(id){if(confirm('Delete this transaction?')){tx=tx.filter(t=>t.id!==id);save();render()}}function delInv(id){if(confirm('Delete this invoice?')){inv=inv.filter(i=>i.id!==id);save();render()}}function setStatus(id,s){inv=inv.map(i=>i.id===id?{...i,status:s}:i);save();render()}
+function csv(name,rows){let text=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;a.click();URL.revokeObjectURL(a.href)}function exportTx(){csv('gexora-transactions.csv',[['Date','Type','Category','Amount','Description','Reference'],...tx.map(t=>[t.date,t.type,t.category,t.amount,t.description,t.reference])])}function exportInv(){csv('gexora-invoices.csv',[['Invoice','Date','Due','Customer','Item','Qty','Price','Tax','Total','Status'],...inv.map(i=>[i.number,i.date,i.dueDate,i.customer,i.item,i.qty,i.price,i.tax,total(i),i.status])])}
+$('chatForm').onsubmit=async e=>{e.preventDefault();let q=$('question').value.trim();if(!q)return;let log=$('chatlog');log.innerHTML+=`<div class="chatmsg"><b>You:</b> ${esc(q)}</div>`;$('question').value='';$('send').disabled=true;try{let r=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})}),d=await r.json();if(!r.ok)throw Error(d.error||'Assistant service unavailable');log.innerHTML+=`<div class="chatmsg"><b>GEXORA AI:</b> ${esc(d.reply||d.message||d.response||'Empty response')}</div>`}catch(err){log.innerHTML+=`<div class="chatmsg" style="color:#ff9eac">Connection error: ${esc(err.message)}</div>`}finally{$('send').disabled=false;log.scrollTop=log.scrollHeight}};
+const trans={en:['Welcome to GEXORA AI 👋','Your AI-powered finance, accounting and reporting workspace'],ta:['GEXORA AI-க்கு வரவேற்கிறோம் 👋','AI நிதி, கணக்கியல் மற்றும் அறிக்கைத் தளம்'],ar:['مرحباً بك في GEXORA AI 👋','منصة التمويل والمحاسبة والتقارير المدعومة بالذكاء الاصطناعي'],hi:['GEXORA AI में आपका स्वागत है 👋','AI-संचालित वित्त, लेखा और रिपोर्टिंग कार्यक्षेत्र']};$('lang').onchange=e=>{let l=e.target.value;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';$('welcome').textContent=trans[l][0];$('subtitle').textContent=trans[l][1]};save();localStorage.setItem(GK,JSON.stringify(gl));localStorage.setItem(ARK,JSON.stringify(arPayments));render();
 </script></body></html>
